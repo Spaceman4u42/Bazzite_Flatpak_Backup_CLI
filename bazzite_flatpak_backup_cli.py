@@ -1,2 +1,2 @@
-import os,json
-print(json.dumps(dict(tool='Bazzite_Flatpak_Backup_CLI',load=os.getloadavg())))
+import pathlib,subprocess
+pathlib.Path("flatpak_apps.txt").write_text(subprocess.check_output(("flatpak","list","--app","--columns=application"),text=True))
